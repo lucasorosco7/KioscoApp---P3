@@ -1,0 +1,1128 @@
+<!--
+====================================================
+ARCHIVO PRINCIPAL HTML
+Este archivo contiene:
+- Pantalla de login
+- Estructura principal del sistema
+- Sidebar de navegación
+- Formularios y paneles
+====================================================
+-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KioscoApp — Sistema de Gestión</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+
+<!-- ===================== LOGIN SCREEN ===================== -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon">K</div>
+      <h1>KioscoApp</h1>
+      <p>Sistema de Gestión Profesional</p>
+    </div>
+    <div id="loginForm">
+      <h2>Iniciar Sesión</h2>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="tu@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" />
+      </div>
+      <button class="btn-primary btn-full" onclick="App.login()">Iniciar Sesión</button>
+      <p class="login-switch"><a onclick="App.showRecoverPass()">¿Olvidaste tu contraseña?</a></p>
+    </div>
+    <div id="recoverForm" class="hidden">
+      <h2>Recuperar Cuenta</h2>
+      <p class="text-muted">Ingresá tu nombre completo para verificar tu identidad y luego cambiá tus datos.</p>
+
+      <!-- Paso 1: verificar identidad -->
+      <div id="recoverStep1">
+        <div class="form-group">
+          <label>Tu nombre completo</label>
+          <input type="text" id="recoverNombre" placeholder="Nombre tal como está registrado" />
+        </div>
+        <button class="btn-primary btn-full" onclick="App.recoverVerificar()">Verificar identidad</button>
+        <p class="login-switch"><a onclick="App.showLoginForm()">Volver al Login</a></p>
+      </div>
+
+      <!-- Paso 2: cambiar datos -->
+      <div id="recoverStep2" class="hidden">
+        <p class="text-muted" id="recoverBienvenida"></p>
+        <div class="form-group">
+          <label>Nuevo email <span style="font-weight:400;color:var(--text-muted)">(dejalo vacío para no cambiar)</span></label>
+          <input type="email" id="recoverNewEmail" placeholder="nuevo@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Nueva contraseña <span style="font-weight:400;color:var(--text-muted)">(dejala vacía para no cambiar)</span></label>
+          <input type="password" id="recoverNewPass" placeholder="••••••••" minlength="6" />
+        </div>
+        <div class="form-group">
+          <label>Repetí la nueva contraseña</label>
+          <input type="password" id="recoverNewPass2" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary btn-full" onclick="App.recoverGuardar()">Guardar cambios</button>
+        <p class="login-switch"><a onclick="App.showLoginForm()">Cancelar</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MAIN APP ===================== -->
+<div id="mainApp" class="app hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="shop-info">
+        <div class="shop-avatar" id="shopAvatar">K</div>
+        <div class="shop-details">
+          <span id="shopName">Mi Kiosco</span>
+          <span id="shopId">#0001 · Propietario</span>
+        </div>
+        <button class="sidebar-chevron" onclick="App.toggleSidebar()">
+          <i data-lucide="chevron-up" width="14" height="14"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <span class="nav-label">Gestión</span>
+      <a class="nav-item active" data-section="pos" onclick="App.navigate('pos')">
+        <i data-lucide="shopping-cart" width="18" height="18"></i>
+        <span>Punto de Venta</span>
+      </a>
+      <a class="nav-item" data-section="products" onclick="App.navigate('products')">
+        <i data-lucide="package" width="18" height="18"></i>
+        <span>Productos</span>
+      </a>
+      <a class="nav-item" data-section="inventory" onclick="App.navigate('inventory')">
+        <i data-lucide="layers" width="18" height="18"></i>
+        <span>Inventario</span>
+      </a>
+      <a class="nav-item" data-section="purchases" onclick="App.navigate('purchases')">
+        <i data-lucide="truck" width="18" height="18"></i>
+        <span>Compras</span>
+      </a>
+      <a class="nav-item" data-section="users" onclick="App.navigate('users')">
+        <i data-lucide="users" width="18" height="18"></i>
+        <span>Usuarios</span>
+      </a>
+      <a class="nav-item" data-section="clients" onclick="App.navigate('clients')">
+        <i data-lucide="user-check" width="18" height="18"></i>
+        <span>Clientes</span>
+      </a>
+      <a class="nav-item" data-section="reports" onclick="App.navigate('reports')">
+        <i data-lucide="bar-chart-2" width="18" height="18"></i>
+        <span>Reportes</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-caja">
+      <div class="caja-status" id="cajaStatus">
+        <div class="caja-icon"><i data-lucide="lock" width="16" height="16"></i></div>
+        <div class="caja-info">
+          <span id="cajaNombre">Mi Caja</span>
+          <span id="cajaLabel" class="badge-closed">Cerrada</span>
+        </div>
+      </div>
+      <div id="cajaDetails" class="caja-details hidden">
+        <div>Efectivo en caja: <strong id="cajaEfectivo">$0.00</strong></div>
+        <div>Total ventas: <strong id="cajaTotalVentas">$0.00</strong></div>
+        <div>Abierta: <strong id="cajaHora">—</strong></div>
+      </div>
+      <button class="btn-caja" id="btnCaja" onclick="App.toggleCaja()">
+        <i data-lucide="dollar-sign" width="14" height="14"></i>
+        <span id="btnCajaText">Abrir Mi Caja</span>
+      </button>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" id="userAvatar">T</div>
+      <div class="user-info">
+        <span id="userName">Usuario</span>
+        <span id="userEmail">@email</span>
+      </div>
+      <button class="btn-icon" onclick="App.logout()" title="Cerrar sesión">
+        <i data-lucide="log-out" width="16" height="16"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ===== POS SECTION ===== -->
+    <section id="section-pos" class="section active">
+      <div class="section-header">
+        <div>
+          <h1>Punto de Venta</h1>
+          <p>Sistema POS · <span id="posShopName">Mi Kiosco</span></p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-ghost" onclick="App.showTutorial()"><i data-lucide="play-circle" width="16" height="16"></i> Tutorial</button>
+          <button class="btn-ghost" onclick="App.showHelp()"><i data-lucide="help-circle" width="16" height="16"></i> Ayuda</button>
+          <span class="kbd">F1</span>
+        </div>
+      </div>
+
+      <div class="pos-layout">
+        <div class="pos-left">
+          <!-- Search -->
+          <div class="card">
+            <h3>Buscar Producto</h3>
+            <p class="text-muted">Escaneá código de barras o escribí el nombre del producto</p>
+            <div class="pos-search-row">
+              <div class="search-box">
+                <i data-lucide="search" width="16" height="16"></i>
+                <input type="text" id="posSearch" placeholder="Buscar producto... (Enter para agregar)" 
+                       oninput="POS.searchProducts(this.value)"
+                       onkeydown="POS.handleSearchKey(event)" />
+              </div>
+              <button class="btn-secondary" onclick="POS.openConsultarPrecio()">
+                <i data-lucide="dollar-sign" width="14" height="14"></i> Consultar Precio
+              </button>
+              <button class="btn-secondary" onclick="POS.openAgregarMonto()">
+                <i data-lucide="plus" width="14" height="14"></i> Agregar Monto
+              </button>
+            </div>
+            <div id="posSearchResults" class="search-dropdown hidden"></div>
+          </div>
+
+          <!-- Cart -->
+          <div class="card">
+            <h3>Carrito <span id="cartTotal" class="text-muted">Total: $0</span></h3>
+            <div id="cartItems" class="cart-items">
+              <div class="cart-empty">
+                <i data-lucide="shopping-cart" width="32" height="32"></i>
+                <p>Buscá productos para agregar al carrito</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pos-right">
+          <!-- Cliente -->
+          <div class="card">
+            <div class="card-label"><i data-lucide="user" width="14" height="14"></i> Cliente</div>
+            <p class="text-muted" style="font-size:12px;margin-bottom:8px">Seleccioná el cliente para la venta</p>
+            <select id="posClientSelect" onchange="POS.selectClient(this.value)">
+              <option value="general">Consumidor Final</option>
+            </select>
+          </div>
+
+          <!-- Resumen -->
+          <div class="card">
+            <div class="resumen-header">
+              <h3>Resumen</h3>
+              <span class="badge-blue" id="cartCount">0 items</span>
+            </div>
+            <div class="resumen-row">
+              <span>Subtotal:</span>
+              <span id="resumenSubtotal">$0</span>
+            </div>
+            <div class="resumen-row hidden" id="resumenDescRow">
+              <span style="color:#22c55e">Descuento:</span>
+              <span id="resumenDesc" style="color:#22c55e">-$0</span>
+            </div>
+            <div class="resumen-row hidden" id="resumenRecRow">
+              <span style="color:#f59e0b">Recargo:</span>
+              <span id="resumenRec" style="color:#f59e0b">+$0</span>
+            </div>
+            <div class="resumen-total">
+              <span>Total:</span>
+              <span id="resumenTotal">$0</span>
+            </div>
+            <button class="btn-primary btn-full" id="btnProcesar" onclick="POS.procesarVenta()" 
+                    style="margin-bottom:8px">
+              <i data-lucide="credit-card" width="16" height="16"></i> Procesar Venta (Doble Enter)
+            </button>
+            <button class="btn-ghost btn-full" onclick="POS.openGestionarExtras()">
+              <i data-lucide="percent" width="14" height="14"></i> Gestionar Extras
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUCTS SECTION ===== -->
+    <section id="section-products" class="section hidden">
+      <div class="section-header">
+        <div>
+          <h1>Productos</h1>
+          <p>Gestión del catálogo de productos</p>
+        </div>
+        <div class="header-actions">
+          <div class="search-box">
+            <i data-lucide="search" width="16" height="16"></i>
+            <input type="text" placeholder="Buscar por nombre o código..." oninput="Products.search(this.value)" />
+          </div>
+          <button class="btn-primary" onclick="Products.openCreate()">
+            <i data-lucide="plus" width="16" height="16"></i> Crear Producto
+          </button>
+        </div>
+      </div>
+      <div class="card" style="padding:0">
+        <table class="data-table" id="productsTable">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Código</th>
+              <th>Stock</th>
+              <th>Precio</th>
+              <th>Categoría</th>
+              <th>Proveedor</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="productsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== INVENTORY SECTION ===== -->
+    <section id="section-inventory" class="section hidden">
+      <div class="section-header">
+        <div>
+          <h1>Inventario</h1>
+          <p>Estado del stock en tiempo real</p>
+        </div>
+      </div>
+      <div id="inventoryAlerts" class="alerts-container"></div>
+      <div class="card" style="padding:0">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Código</th>
+              <th>Stock Actual</th>
+              <th>Stock Mínimo</th>
+              <th>Vencimiento</th>
+              <th>Costo Unit.</th>
+              <th>Inversión Total</th>
+              <th>Compras</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== PURCHASES SECTION ===== -->
+    <section id="section-purchases" class="section hidden">
+      <div class="section-header">
+        <div>
+          <h1>Compras</h1>
+          <p>Reposición de stock y registro de compras a proveedores</p>
+        </div>
+        <button class="btn-primary" onclick="Purchases.openNew()">
+          <i data-lucide="plus" width="16" height="16"></i> Nueva Compra
+        </button>
+      </div>
+      <div class="card" style="padding:0">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Proveedor</th>
+              <th>Productos</th>
+              <th>Total</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="purchasesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== USERS SECTION ===== -->
+    <section id="section-users" class="section hidden">
+      <div class="section-header">
+        <div>
+          <h1>Usuarios</h1>
+          <p>Gestión de accesos y roles</p>
+        </div>
+        <button class="btn-primary" onclick="Users.openCreate()">
+          <i data-lucide="user-plus" width="16" height="16"></i> Crear Usuario
+        </button>
+      </div>
+      <div class="card" style="padding:0">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== CLIENTS SECTION ===== -->
+    <section id="section-clients" class="section hidden">
+      <div class="section-header">
+        <div>
+          <h1>Clientes</h1>
+          <p>Gestión de clientes y cuentas corrientes</p>
+        </div>
+        <div class="header-actions">
+          <div class="search-box">
+            <i data-lucide="search" width="16" height="16"></i>
+            <input type="text" placeholder="Buscar cliente..." oninput="Clients.search(this.value)" />
+          </div>
+          <button class="btn-primary" onclick="Clients.openCreate()">
+            <i data-lucide="user-plus" width="16" height="16"></i> Nuevo Cliente
+          </button>
+        </div>
+      </div>
+      <div class="card" style="padding:0">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Teléfono</th>
+              <th>DNI/CUIT</th>
+              <th>Cond. IVA</th>
+              <th>Deuda</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="clientsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== REPORTS SECTION ===== -->
+    <section id="section-reports" class="section hidden">
+      <div class="section-header">
+        <div>
+          <h1>Reportes</h1>
+          <p id="reportsShopName">Analizá el rendimiento de tu negocio</p>
+        </div>
+        <div class="header-actions">
+          <label style="font-size:12px;color:var(--text-muted)">Fecha desde</label>
+          <input type="date" id="reportFrom" />
+          <label style="font-size:12px;color:var(--text-muted)">Fecha hasta</label>
+          <input type="date" id="reportTo" />
+          <button class="btn-ghost" onclick="Reports.refresh()"><i data-lucide="refresh-cw" width="14" height="14"></i></button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label"><i data-lucide="bar-chart-2" width="14" height="14"></i> Total de Ventas</div>
+          <div class="stat-value" id="statTotalVentas">0</div>
+          <div class="stat-sub">Total de ventas registradas del negocio.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i data-lucide="dollar-sign" width="14" height="14"></i> Ingresos Totales</div>
+          <div class="stat-value" id="statIngresos">$0.00</div>
+          <div class="stat-sub">Ingresos totales registrados del negocio.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i data-lucide="credit-card" width="14" height="14"></i> Método Más Usado</div>
+          <div class="stat-value" id="statMetodo">—</div>
+          <div class="stat-sub" id="statMetodoSub">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i data-lucide="star" width="14" height="14"></i> Producto Más Popular</div>
+          <div class="stat-value" id="statPopular">—</div>
+          <div class="stat-sub" id="statPopularSub">—</div>
+        </div>
+      </div>
+
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab active" onclick="Reports.setTab('ventas', this)">Ventas</button>
+          <button class="tab" onclick="Reports.setTab('tendencias', this)">Tendencias</button>
+          <button class="tab" onclick="Reports.setTab('caja', this)">Historial de Caja</button>
+          <button class="tab" onclick="Reports.setTab('abandonado', this)">Carrito Abandonado</button>
+        </div>
+      </div>
+
+      <div id="tabVentas">
+        <div class="card" style="padding:0">
+          <div class="table-header-actions">
+            <div>
+              <h3 style="padding:16px 16px 4px">Ventas Realizadas</h3>
+              <p class="text-muted" style="padding:0 16px 12px;font-size:12px">Resumen de las ventas realizadas en el período seleccionado.</p>
+            </div>
+            <div style="display:flex;gap:8px;padding:16px">
+              <button class="btn-ghost" onclick="Reports.exportExcel()">
+                <i data-lucide="download" width="14" height="14"></i> Exportar Excel
+              </button>
+              <button class="btn-ghost" onclick="Reports.clearFilters()">Limpiar</button>
+              <div class="search-box"><i data-lucide="search" width="14" height="14"></i>
+                <input type="text" placeholder="Buscar por ID..." oninput="Reports.searchSales(this.value)" />
+              </div>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" /></th>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Usuario</th>
+                <th>Cliente</th>
+                <th>Productos</th>
+                <th>Método de Pago</th>
+                <th>Total</th>
+                <th>Factura</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="salesBody"></tbody>
+          </table>
+          <div class="table-footer">
+            <span id="salesCount">Mostrando 0 ventas</span>
+            <select onchange="Reports.setPageSize(this.value)">
+              <option>10</option><option>25</option><option>50</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabTendencias" class="hidden">
+        <div class="card"><h3>Tendencias de Ventas</h3><div id="tendenciasChart" class="chart-area"></div></div>
+      </div>
+      <div id="tabCaja" class="hidden">
+        <div class="card" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Apertura</th><th>Cierre</th><th>Efectivo Inicial</th><th>Total Ventas</th><th>Efectivo Esperado</th><th>Diferencia</th></tr></thead>
+            <tbody id="cajaHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="tabAbandonado" class="hidden">
+        <div class="card"><p class="text-muted" style="text-align:center;padding:40px">No hay carritos abandonados registrados.</p></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===================== MODALS ===================== -->
+
+<!-- Modal Consultar Precio -->
+<div id="modalConsultarPrecio" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Consultar Precio</h3>
+      <p>Buscá un producto para ver su información y precio</p>
+      <button class="modal-close" onclick="App.closeModal('modalConsultarPrecio')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="search-box">
+        <i data-lucide="search" width="16" height="16"></i>
+        <input type="text" id="consultarSearch" placeholder="Buscar producto..." oninput="POS.searchConsultar(this.value)" />
+      </div>
+      <div id="consultarResults" class="consultar-results"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Agregar Monto / Producto rápido desde POS -->
+<div id="modalAgregarMonto" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Agregar Producto Rápido</h3>
+      <p>Creá un producto simple directamente desde el punto de venta</p>
+      <button class="modal-close" onclick="App.closeModal('modalAgregarMonto')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nombre del producto *</label>
+        <input type="text" id="quickName" placeholder="Nombre..." />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Precio *</label>
+          <input type="number" id="quickPrice" placeholder="0.00" />
+        </div>
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number" id="quickStock" placeholder="1" value="1" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="App.closeModal('modalAgregarMonto')">Cancelar</button>
+        <button class="btn-primary" onclick="POS.quickAddProduct()">Agregar al Carrito</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Gestionar Extras -->
+<div id="modalExtras" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i data-lucide="percent" width="18" height="18"></i> Gestionar Extras</h3>
+      <p>Aplicá descuentos o recargos a la venta actual</p>
+      <button class="modal-close" onclick="App.closeModal('modalExtras')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="extras-subtotal">
+        <span>Subtotal:</span>
+        <span id="extrasSubtotal">$0</span>
+      </div>
+      <div class="form-group">
+        <label>Tipo de ajuste</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="extrasTipoDesc" onclick="POS.setExtrasTipo('descuento')">
+            <i data-lucide="trending-down" width="14" height="14"></i> Descuento
+          </button>
+          <button class="toggle-btn" id="extrasTipoRec" onclick="POS.setExtrasTipo('recargo')">
+            <i data-lucide="trending-up" width="14" height="14"></i> Recargo
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Tipo de cálculo</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="extrasCalcPorc" onclick="POS.setExtrasCalc('porcentaje')">
+            <i data-lucide="percent" width="14" height="14"></i> Porcentaje
+          </button>
+          <button class="toggle-btn" id="extrasCalcFijo" onclick="POS.setExtrasCalc('fijo')">
+            <i data-lucide="dollar-sign" width="14" height="14"></i> Monto fijo
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Valor del ajuste</label>
+        <input type="number" id="extrasValor" placeholder="0" oninput="POS.calcExtras()" />
+      </div>
+      <div id="extrasPreview" class="extras-preview hidden">
+        <div class="extras-row">
+          <span id="extrasPreviewLabel">Descuento a aplicar:</span>
+          <span id="extrasPreviewAmount" style="color:#22c55e">-$0</span>
+        </div>
+        <div class="extras-row" style="font-weight:600">
+          <span>Nuevo total:</span>
+          <span id="extrasPreviewTotal">$0</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="App.closeModal('modalExtras')">Cancelar</button>
+        <button class="btn-primary" id="extrasApplyBtn" onclick="POS.applyExtras()">Aplicar Descuento</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Procesar Venta -->
+<div id="modalProcesar" class="modal-overlay hidden">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3><i data-lucide="credit-card" width="18" height="18"></i> Procesar Venta</h3>
+      <p>Confirmá los detalles de la venta y elegí el método de pago</p>
+      <button class="modal-close" onclick="App.closeModal('modalProcesar')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body procesar-layout">
+      <div class="procesar-left">
+        <h4>Resumen de Venta</h4>
+        <div class="cliente-chip" id="procClienteChip">Consumidor Final</div>
+        <div id="procProductosList" class="proc-items"></div>
+        <div class="proc-totals">
+          <div class="proc-row"><span>Subtotal:</span><span id="procSubtotal">$0</span></div>
+          <div id="procDescRow" class="proc-row hidden" style="color:#22c55e"><span>Descuento:</span><span id="procDesc">-$0</span></div>
+          <div id="procRecRow" class="proc-row hidden" style="color:#f59e0b"><span>Recargo:</span><span id="procRec">+$0</span></div>
+          <div class="proc-row total-row"><span>Total:</span><span id="procTotal">$0</span></div>
+        </div>
+      </div>
+      <div class="procesar-right">
+        <div class="metodos-header">
+          <h4>Métodos de Pago</h4>
+          <label class="toggle-label">
+            <input type="checkbox" id="variosPageCheck" onchange="POS.toggleVariosPagos()" />
+            <span>Varios pagos</span>
+          </label>
+        </div>
+        <div class="metodos-grid" id="metodosGrid">
+          <button class="metodo-btn active" data-metodo="efectivo" onclick="POS.selectMetodo('efectivo', this)">
+            <i data-lucide="banknote" width="28" height="28" style="color:#22c55e"></i>
+            <span>Efectivo</span>
+          </button>
+          <button class="metodo-btn" data-metodo="transferencia" onclick="POS.selectMetodo('transferencia', this)">
+            <i data-lucide="smartphone" width="28" height="28" style="color:#8b5cf6"></i>
+            <span>Transferencia</span>
+          </button>
+        </div>
+
+        <!-- Efectivo panel -->
+        <div id="panelEfectivo">
+          <div class="pago-total">Total a pagar: <strong id="pagoTotalEfectivo">$0</strong></div>
+          <input type="number" id="efectivoRecibido" class="input-efectivo" placeholder="Monto recibido" oninput="POS.calcVuelto()" />
+          <div class="vuelto-box">
+            <span>Vuelto:</span>
+            <span id="vueltoAmount" style="color:#22c55e;font-size:20px;font-weight:700">$0.00</span>
+          </div>
+          <div class="billetes-grid">
+            <span style="font-size:12px;color:var(--text-muted);margin-bottom:4px">Billetes rápidos:</span>
+            <div class="billetes">
+              <button class="billete-btn" onclick="POS.setBillete(100)">$100</button>
+              <button class="billete-btn" onclick="POS.setBillete(200)">$200</button>
+              <button class="billete-btn" onclick="POS.setBillete(500)">$500</button>
+              <button class="billete-btn" onclick="POS.setBillete(1000)">$1.000</button>
+              <button class="billete-btn" onclick="POS.setBillete(2000)">$2.000</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transferencia panel -->
+        <div id="panelTransferencia" class="hidden">
+          <div class="pago-total">Total a pagar: <strong id="pagoTotalTrans">$0</strong></div>
+          <div class="alias-box">
+            <label>Alias de transferencia:</label>
+            <div class="alias-value">
+              <i data-lucide="copy" width="14" height="14"></i>
+              <span id="aliasValue">mi.kiosco.alias</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta panel (oculto, ya no se usa) -->
+        <div id="panelTarjeta" class="hidden"></div>
+        <!-- QR panel (oculto, ya no se usa) -->
+        <div id="panelQR" class="hidden"></div>
+
+        <!-- Combinar pagos -->
+        <div id="panelCombinar" class="hidden">
+          <div class="pago-total">Total a pagar: <strong id="pagoTotalComb">$0</strong></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Efectivo</label>
+              <input type="number" id="combEfectivo" placeholder="0" oninput="POS.calcCombinar()" />
+            </div>
+            <div class="form-group">
+              <label>Transferencia</label>
+              <input type="number" id="combTransferencia" placeholder="0" oninput="POS.calcCombinar()" />
+            </div>
+          </div>
+          <div id="combResult" class="hidden vuelto-box">
+            <span>Vuelto:</span><span id="combVuelto">$0</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-ghost" onclick="App.closeModal('modalProcesar')">Cancelar</button>
+          <button class="btn-primary" onclick="POS.confirmarVenta()">
+            <i data-lucide="check" width="16" height="16"></i> Confirmar Venta
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Venta Exitosa -->
+<div id="modalVentaExitosa" class="modal-overlay hidden">
+  <div class="modal" style="max-width:420px;text-align:center">
+    <div class="modal-header" style="justify-content:flex-end">
+      <button class="modal-close" onclick="POS.finalizarVenta()"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="success-icon"><i data-lucide="check-circle" width="40" height="40"></i></div>
+      <h3>Venta Procesada</h3>
+      <div class="success-card">
+        <p style="color:#22c55e;font-weight:700;font-size:18px">¡Venta exitosa!</p>
+        <p id="ventaTicketId" style="font-size:12px;color:var(--text-muted)">Ticket #—</p>
+        <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:14px">
+          <span>Total:</span>
+          <span id="ventaTotalFinal" style="font-weight:700;font-size:18px">$0</span>
+        </div>
+      </div>
+      <div class="print-icon"><i data-lucide="printer" width="40" height="40"></i></div>
+      <p style="font-weight:600">¿Deseás imprimir el ticket?</p>
+      <p style="font-size:12px;color:var(--text-muted)">La facturación fiscal está desactivada para esta venta</p>
+      <div class="modal-footer" style="justify-content:center">
+        <button class="btn-ghost" onclick="POS.finalizarVenta()">
+          <i data-lucide="x" width="14" height="14"></i> Finalizar
+        </button>
+        <button class="btn-primary" onclick="POS.imprimirTicket()">
+          <i data-lucide="printer" width="14" height="14"></i> Imprimir Ticket
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Caja -->
+<div id="modalCaja" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="cajaMTitle">Abrir Caja</h3>
+      <button class="modal-close" onclick="App.closeModal('modalCaja')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body" id="cajaMBody">
+      <!-- dynamic content -->
+    </div>
+  </div>
+</div>
+
+<!-- Modal Crear/Editar Producto -->
+<div id="modalProducto" class="modal-overlay hidden">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3 id="prodModalTitle">Nuevo Producto</h3>
+      <p id="prodModalSub">Creá un nuevo producto</p>
+      <button class="modal-close" onclick="App.closeModal('modalProducto')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="prodId" />
+      <div class="form-section">
+        <h4>Información del producto</h4>
+        <p class="text-muted">Gestión de productos</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre del producto *</label>
+            <input type="text" id="prodNombre" placeholder="Nombre del producto" />
+          </div>
+          <div class="form-group" style="position:relative">
+            <label>Código/SKU *</label>
+            <div style="display:flex;gap:8px">
+              <input type="text" id="prodCodigo" placeholder="Código único" style="flex:1" />
+              <button class="btn-icon" onclick="Products.generateCode()" title="Generar código aleatorio">
+                <i data-lucide="shuffle" width="16" height="16"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="prodDescripcion" placeholder="Descripción del producto (opcional)" rows="2"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Categoría *</label>
+            <div style="display:flex;gap:8px">
+              <select id="prodCategoria" style="flex:1"></select>
+              <button class="btn-icon" onclick="Products.openNewCategoria()" title="Nueva categoría">
+                <i data-lucide="settings" width="16" height="16"></i>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Proveedor</label>
+            <div style="display:flex;gap:8px">
+              <select id="prodProveedor" style="flex:1"></select>
+              <button class="btn-icon" onclick="Products.openNewProveedor()" title="Nuevo proveedor">
+                <i data-lucide="settings" width="16" height="16"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipo de unidad *</label>
+            <select id="prodUnidad">
+              <option>Unitario</option>
+              <option>Kilogramo</option>
+              <option>Gramo</option>
+              <option>Litro</option>
+              <option>Mililitro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Estado del producto</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="prodActivo" checked />
+              <span class="toggle-slider"></span>
+              <span>Activo</span>
+            </label>
+            <small class="text-muted">Los productos inactivos no aparecerán en el POS</small>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Stock actual (en unidades) *</label>
+            <input type="number" id="prodStock" placeholder="0" value="0" />
+            <small class="text-muted">Usá la unidad real (u) para el stock disponible.</small>
+          </div>
+          <div class="form-group">
+            <label>Alerta de stock</label>
+            <input type="number" id="prodStockMin" placeholder="5" value="5" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fecha de vencimiento</label>
+            <input type="date" id="prodVencimiento" />
+          </div>
+          <div class="form-group">
+            <label>IVA (%) *</label>
+            <input type="number" id="prodIva" placeholder="21" value="21" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Costo (Precio por unidad)</label>
+          <input type="number" id="prodCosto" placeholder="0.00" value="0" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Precio sin IVA (Precio por unidad) *</label>
+            <input type="number" id="prodPrecioSinIva" placeholder="0.00" value="0" oninput="Products.calcPrecioFinal()" />
+            <small class="text-muted">Corresponde al precio por unidad sin impuestos.</small>
+          </div>
+          <div class="form-group">
+            <label>Precio final (Precio por unidad) *</label>
+            <input type="number" id="prodPrecioFinal" placeholder="0.00" value="0" oninput="Products.calcPrecioSinIva()" />
+            <small class="text-muted">Se aplicará automáticamente según la cantidad vendida.</small>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="App.closeModal('modalProducto')">Cancelar</button>
+        <button class="btn-primary" onclick="Products.save()">
+          <i data-lucide="save" width="14" height="14"></i> Agregar Producto
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nueva Categoría -->
+<div id="modalCategoria" class="modal-overlay hidden">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-header">
+      <h3>Nueva Categoría</h3>
+      <button class="modal-close" onclick="App.closeModal('modalCategoria')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nombre de la categoría</label>
+        <input type="text" id="newCategoria" placeholder="Ej: Golosinas, Bebidas..." />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="App.closeModal('modalCategoria')">Cancelar</button>
+        <button class="btn-primary" onclick="Products.saveCategoria()">Crear Categoría</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nuevo Proveedor -->
+<div id="modalProveedor" class="modal-overlay hidden">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <h3>Nuevo Proveedor</h3>
+      <button class="modal-close" onclick="App.closeModal('modalProveedor')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nombre del proveedor *</label>
+        <input type="text" id="newProvNombre" placeholder="Nombre..." />
+      </div>
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="text" id="newProvTel" placeholder="+54 ..." />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="App.closeModal('modalProveedor')">Cancelar</button>
+        <button class="btn-primary" onclick="Products.saveProveedor()">Crear Proveedor</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nuevo Cliente -->
+<div id="modalCliente" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="clienteModalTitle">Nuevo Cliente</h3>
+      <button class="modal-close" onclick="App.closeModal('modalCliente')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="clienteId" />
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre completo *</label>
+          <input type="text" id="clienteNombre" placeholder="Nombre..." />
+        </div>
+        <div class="form-group">
+          <label>Teléfono *</label>
+          <input type="text" id="clienteTel" placeholder="+54 ..." value="+54 " />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>DNI / CUIT *</label>
+          <input type="text" id="clienteDni" placeholder="20-12345678-9" />
+        </div>
+        <div class="form-group">
+          <label>Condición IVA</label>
+          <select id="clienteIva">
+            <option>Consumidor Final</option>
+            <option>Responsable Inscripto</option>
+            <option>Monotributista</option>
+            <option>Exento</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Domicilio (opcional)</label>
+          <input type="text" id="clienteDomicilio" placeholder="Calle 123..." />
+        </div>
+        <div class="form-group">
+          <label>Provincia (opcional)</label>
+          <select id="clienteProvincia">
+            <option value="">Seleccioná...</option>
+            <option>Buenos Aires</option><option>Tucumán</option><option>Córdoba</option>
+            <option>Santa Fe</option><option>Mendoza</option><option>Salta</option>
+            <option>Jujuy</option><option>Chaco</option><option>Corrientes</option>
+            <option>Entre Ríos</option><option>La Pampa</option><option>Neuquén</option>
+            <option>Río Negro</option><option>Chubut</option><option>Santa Cruz</option>
+            <option>Tierra del Fuego</option><option>Formosa</option><option>Misiones</option>
+            <option>Santiago del Estero</option><option>La Rioja</option><option>San Juan</option>
+            <option>San Luis</option><option>Catamarca</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="App.closeModal('modalCliente')">Cancelar</button>
+        <button class="btn-primary" onclick="Clients.save()">Guardar Cliente</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Historial Cliente -->
+<div id="modalClienteHistorial" class="modal-overlay hidden">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3>Historial del Cliente</h3>
+      <button class="modal-close" onclick="App.closeModal('modalClienteHistorial')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body" id="clienteHistorialBody"></div>
+  </div>
+</div>
+
+<!-- Modal Nueva Compra -->
+<div id="modalCompra" class="modal-overlay hidden">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3>Nueva Compra</h3>
+      <p>Registrá una compra de reposición de stock</p>
+      <button class="modal-close" onclick="App.closeModal('modalCompra')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Proveedor</label>
+          <select id="compraProveedor"></select>
+        </div>
+        <div class="form-group">
+          <label>Fecha</label>
+          <input type="date" id="compraFecha" />
+        </div>
+      </div>
+      <div id="compraItems" class="compra-items"></div>
+      <button class="btn-ghost" onclick="Purchases.addItem()">
+        <i data-lucide="plus" width="14" height="14"></i> Agregar Producto
+      </button>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="App.closeModal('modalCompra')">Cancelar</button>
+        <button class="btn-primary" onclick="Purchases.save()">Registrar Compra</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Detalle Venta -->
+<div id="modalDetalleVenta" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Detalle de Venta</h3>
+      <button class="modal-close" onclick="App.closeModal('modalDetalleVenta')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body" id="detalleVentaBody"></div>
+  </div>
+</div>
+
+<!-- Modal Nuevo Usuario -->
+<div id="modalUsuario" class="modal-overlay hidden">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <h3>Crear Usuario</h3>
+      <button class="modal-close" onclick="App.closeModal('modalUsuario')"><i data-lucide="x" width="16" height="16"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" id="newUserName" placeholder="Nombre..." />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="newUserEmail" placeholder="email@..." />
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" id="newUserPass" placeholder="••••••" minlength="6" />
+      </div>
+      <div class="form-group">
+        <label>Rol</label>
+        <select id="newUserRole">
+          <option value="admin">Administrador</option>
+          <option value="gerente">Empleado Gerente</option>
+          <option value="cajero">Empleado / Cajero</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="App.closeModal('modalUsuario')">Cancelar</button>
+        <button class="btn-primary" onclick="Users.save()">Crear Usuario</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- TICKET DE IMPRESION REAL -->
+<div id="ticketPrint" style="display:none">
+  <div id="ticketContent"></div>
+</div>
+
+<style>
+@media print {
+  body > *:not(#ticketPrint) { display: none !important; }
+  #ticketPrint { display: block !important; }
+  #ticketContent {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #000;
+    background: #fff;
+    width: 280px;
+    margin: 0 auto;
+    padding: 10px;
+  }
+  #ticketContent .t-center { text-align: center; }
+  #ticketContent .t-line { border-top: 1px dashed #000; margin: 6px 0; }
+  #ticketContent .t-row { display: flex; justify-content: space-between; margin: 2px 0; font-size: 11px; }
+  #ticketContent .t-total { display: flex; justify-content: space-between; font-size: 14px; font-weight: bold; margin: 4px 0; }
+  #ticketContent .t-big { font-size: 16px; font-weight: bold; text-align: center; }
+}
+</style>
+
+<script src="app.js"></script>
+</body>
+</html>

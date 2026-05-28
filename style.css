@@ -1,0 +1,1664 @@
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* =========================================
+   KioscoApp — Sistema de Gestión
+   style.css
+   ========================================= */
+
+:root {
+  --bg: #0a0c10;
+  --surface: #111318;
+  --surface2: #181c24;
+  --surface3: #1e2330;
+  --border: #252b38;
+  --border-light: #2e3547;
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --primary-glow: rgba(59,130,246,0.15);
+  --text: #e8eaf0;
+  --text-muted: #6b7280;
+  --text-dim: #9ca3af;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --info: #06b6d4;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.6);
+  --transition: 0.18s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== LOGIN ===== */
+.login-screen {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(99,102,241,0.06) 0%, transparent 50%),
+              var(--bg);
+}
+
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-lg);
+  animation: fadeSlideIn 0.4s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-logo {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logo-icon {
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, var(--primary), #6366f1);
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.login-logo h1 { font-size: 22px; font-weight: 700; }
+.login-logo p  { color: var(--text-muted); font-size: 13px; margin-top: 4px; }
+
+.login-card h2 { font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+
+.login-switch {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+.login-switch a {
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.login-switch a:hover { text-decoration: underline; }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== APP LAYOUT ===== */
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 180px;
+  min-width: 180px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width var(--transition);
+  z-index: 10;
+}
+
+.sidebar-header {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.shop-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shop-avatar {
+  width: 32px; height: 32px; min-width: 32px;
+  background: linear-gradient(135deg, var(--primary), #6366f1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.shop-details {
+  flex: 1;
+  overflow: hidden;
+}
+
+.shop-details span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shop-details span:first-child {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.shop-details span:last-child {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.sidebar-chevron {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+  transition: color var(--transition);
+}
+
+.sidebar-chevron:hover { color: var(--text); }
+
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  margin-bottom: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-item:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--primary-glow);
+  color: var(--primary);
+  border: 1px solid rgba(59,130,246,0.2);
+}
+
+.nav-item.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* SIDEBAR CAJA */
+.sidebar-caja {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.caja-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.caja-icon {
+  width: 28px; height: 28px;
+  background: var(--surface2);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.caja-info {
+  flex: 1;
+}
+
+.caja-info span {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-closed {
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  color: var(--danger) !important;
+  background: rgba(239,68,68,0.1);
+  padding: 1px 6px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.badge-open {
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  color: var(--success) !important;
+  background: rgba(34,197,94,0.1);
+  padding: 1px 6px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.caja-details {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.caja-details div { margin-bottom: 2px; }
+.caja-details strong { color: var(--text); }
+
+.btn-caja {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--primary-glow);
+  border: 1px solid rgba(59,130,246,0.3);
+  border-radius: var(--radius-sm);
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.btn-caja:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* SIDEBAR USER */
+.sidebar-user {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-avatar {
+  width: 30px; height: 30px; min-width: 30px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.user-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.user-info span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+
+.user-info span:last-child { color: var(--text-muted); font-size: 11px; }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg);
+}
+
+.section {
+  padding: 24px;
+  min-height: 100%;
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== SECTION HEADER ===== */
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.section-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section-header p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== CARDS ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.card-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== BUTTONS ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.btn-full { width: 100%; justify-content: center; padding: 10px 16px; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-secondary:hover { background: var(--surface3); border-color: var(--border-light); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-ghost:hover { background: var(--surface2); color: var(--text); }
+
+.btn-icon {
+  width: 34px; height: 34px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.btn-icon:hover { background: var(--surface3); color: var(--text); }
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(239,68,68,0.1);
+  color: var(--danger);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 12px;
+  transition: all var(--transition);
+}
+
+.btn-danger:hover { background: var(--danger); color: #fff; }
+
+.kbd {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 11px;
+  font-family: monospace;
+  color: var(--text-muted);
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== FORMS ===== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.form-row .form-group { margin-bottom: 0; }
+.form-group { margin-bottom: 12px; }
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  width: 100%;
+  transition: border-color var(--transition);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+textarea { resize: vertical; min-height: 60px; }
+
+select option { background: var(--surface2); }
+
+small.text-muted {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== SEARCH BOX ===== */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box i {
+  position: absolute;
+  left: 10px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-box input {
+  padding-left: 32px;
+  min-width: 200px;
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== POS LAYOUT ===== */
+.pos-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  height: calc(100vh - 110px);
+}
+
+.pos-left { display: flex; flex-direction: column; gap: 0; overflow-y: auto; }
+.pos-right { display: flex; flex-direction: column; gap: 0; }
+
+.pos-search-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.pos-search-row .search-box { flex: 1; min-width: 200px; }
+.pos-search-row .search-box input { min-width: unset; width: 100%; }
+
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0; right: 0;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.search-result-item {
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover { background: var(--surface3); }
+.search-result-item strong { display: block; font-size: 13px; }
+.search-result-item small { color: var(--text-muted); font-size: 11px; }
+.search-result-item .price { color: var(--primary); font-weight: 600; margin-top: 2px; font-size: 12px; }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== CART ===== */
+.cart-items {
+  min-height: 80px;
+  max-height: calc(100vh - 360px);
+  overflow-y: auto;
+}
+
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: var(--text-muted);
+  gap: 8px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.cart-item-info { flex: 1; }
+.cart-item-info strong { display: block; font-size: 13px; }
+.cart-item-info small { color: var(--text-muted); font-size: 11px; }
+.cart-item-price { font-size: 14px; font-weight: 600; color: var(--text); }
+
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-btn {
+  width: 24px; height: 24px;
+  background: var(--surface3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all var(--transition);
+}
+
+.qty-btn:hover { background: var(--primary); border-color: var(--primary); }
+
+.qty-num {
+  min-width: 28px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stock-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.stock-ok { background: rgba(34,197,94,0.15); color: var(--success); }
+.stock-low { background: rgba(239,68,68,0.15); color: var(--danger); }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== RESUMEN ===== */
+.resumen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.badge-blue {
+  background: rgba(59,130,246,0.15);
+  color: var(--primary);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.resumen-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.resumen-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== STATS GRID ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  transition: border-color var(--transition);
+}
+
+.stat-card:hover { border-color: var(--border-light); }
+
+.stat-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.stat-sub { font-size: 11px; color: var(--text-muted); }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== TABLES ===== */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.data-table tbody tr {
+  transition: background var(--transition);
+}
+
+.data-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== BADGES / STATUS ===== */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-success { background: rgba(34,197,94,0.15); color: var(--success); }
+.badge-danger  { background: rgba(239,68,68,0.15);  color: var(--danger); }
+.badge-warning { background: rgba(245,158,11,0.15); color: var(--warning); }
+.badge-info    { background: rgba(6,182,212,0.15);  color: var(--info); }
+.badge-purple  { background: rgba(139,92,246,0.15); color: #a78bfa; }
+.badge-gray    { background: rgba(107,114,128,0.15); color: var(--text-muted); }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== TOGGLE SWITCH ===== */
+.toggle-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-switch input { display: none; }
+
+.toggle-slider {
+  width: 36px; height: 20px;
+  background: var(--surface3);
+  border-radius: 10px;
+  position: relative;
+  transition: background var(--transition);
+}
+
+.toggle-slider::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 14px; height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform var(--transition);
+}
+
+.toggle-switch input:checked + .toggle-slider { background: var(--primary); }
+.toggle-switch input:checked + .toggle-slider::after { transform: translateX(16px); }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== TOGGLE GROUP ===== */
+.toggle-group {
+  display: flex;
+  gap: 0;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.toggle-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.toggle-btn:hover { color: var(--text); background: var(--surface3); }
+.toggle-btn.active { background: var(--primary); color: #fff; }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== TABS ===== */
+.tabs-container { margin-bottom: 16px; }
+
+.tabs {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px;
+  gap: 4px;
+}
+
+.tab {
+  flex: 1;
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.tab:hover { color: var(--text); background: var(--surface2); }
+.tab.active { background: var(--primary); color: #fff; }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== ALERTS ===== */
+.alerts-container { margin-bottom: 16px; }
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.alert-warning {
+  background: rgba(245,158,11,0.1);
+  border: 1px solid rgba(245,158,11,0.2);
+  color: var(--warning);
+}
+
+.alert-danger {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.2);
+  color: var(--danger);
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== MODALS ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: scaleIn 0.2s ease;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.modal-lg { max-width: 860px; }
+
+.modal-header {
+  padding: 20px 20px 12px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.modal-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.modal-header p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 28px; height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+
+.modal-close:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+.modal-body { padding: 20px; }
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.form-section h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.form-section > p { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== PROCESAR VENTA LAYOUT ===== */
+.procesar-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.procesar-left h4,
+.procesar-right h4 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+
+.cliente-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.proc-items { margin-bottom: 12px; }
+
+.proc-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.proc-item small { color: var(--text-muted); display: block; font-size: 11px; }
+
+.proc-totals { margin-top: 8px; }
+
+.proc-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.total-row {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+
+.metodos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.toggle-label input { accent-color: var(--primary); }
+
+.metodos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.metodo-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 14px;
+  background: var(--surface2);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.metodo-btn:hover { background: var(--surface3); border-color: var(--border-light); transform: translateY(-2px); }
+.metodo-btn.active { background: var(--primary-glow); border-color: var(--primary); color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+
+.pago-total {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.pago-total strong { color: var(--text); font-size: 16px; }
+
+.input-efectivo {
+  font-size: 20px !important;
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.vuelto-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(34,197,94,0.08);
+  border: 1px solid rgba(34,197,94,0.2);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.billetes-grid { margin-top: 8px; }
+
+.billetes {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.billete-btn {
+  padding: 5px 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 12px;
+  transition: all var(--transition);
+}
+
+.billete-btn:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+.alias-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-top: 8px;
+}
+
+.alias-box label { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; display: block; }
+
+.alias-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.qr-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  color: var(--text-muted);
+  gap: 10px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  margin-top: 8px;
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== SUCCESS MODAL ===== */
+.success-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  color: var(--success);
+}
+
+.success-card {
+  background: rgba(34,197,94,0.05);
+  border: 1px solid rgba(34,197,94,0.2);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.print-icon {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 8px;
+  color: var(--text-muted);
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== CONSULTAR PRECIO ===== */
+.consultar-results { margin-top: 12px; }
+
+.consultar-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.consultar-item strong { display: block; font-size: 15px; margin-bottom: 4px; }
+.consultar-item small { color: var(--text-muted); font-size: 12px; }
+
+.precio-display {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.precio-col label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.precio-col .precio-val {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.precio-col .stock-val {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== EXTRAS ===== */
+.extras-subtotal {
+  display: flex;
+  justify-content: space-between;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.extras-preview {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-top: 4px;
+}
+
+.extras-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== COMPRA ITEMS ===== */
+.compra-items { margin-bottom: 12px; }
+
+.compra-item {
+  display: grid;
+  grid-template-columns: 1fr 80px 80px 100px 28px;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 8px;
+  padding: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== INVENTORY DETAIL ===== */
+.inv-detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.inv-detail-row:last-child { border-bottom: none; }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== TABLE FOOTER / HEADER ACTIONS ===== */
+.table-header-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.table-footer select { width: auto; padding: 4px 8px; }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== ACTIONS MENU ===== */
+.actions-menu-container {
+  position: relative;
+  display: inline-block;
+}
+
+.actions-menu {
+  position: absolute;
+  right: 0; top: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  min-width: 160px;
+  z-index: 200;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.actions-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.actions-menu button:hover { background: var(--surface3); color: var(--text); }
+.actions-menu button.danger { color: var(--danger); }
+.actions-menu button.danger:hover { background: rgba(239,68,68,0.1); }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== CHART AREA ===== */
+.chart-area {
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.chart-bar {
+  flex: 1;
+  background: var(--primary);
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+  position: relative;
+  opacity: 0.8;
+  transition: opacity var(--transition);
+}
+
+.chart-bar:hover { opacity: 1; }
+.chart-bar span {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13px;
+  box-shadow: var(--shadow-lg);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: slideToast 0.3s ease;
+  max-width: 340px;
+}
+
+@keyframes slideToast {
+  from { transform: translateX(20px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+.toast.success { border-left: 3px solid var(--success); }
+.toast.error   { border-left: 3px solid var(--danger); }
+.toast.info    { border-left: 3px solid var(--primary); }
+.toast.warning { border-left: 3px solid var(--warning); }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== UTILS ===== */
+.hidden { display: none !important; }
+.text-muted { color: var(--text-muted); font-size: 12px; }
+.text-success { color: var(--success); }
+.text-danger { color: var(--danger); }
+.text-warning { color: var(--warning); }
+
+
+/* --------------------------------------------------
+   SECCIÓN DE ESTILOS
+   Aquí se definen estilos visuales de la interfaz
+-------------------------------------------------- */
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .sidebar { width: 56px; min-width: 56px; }
+  .sidebar .shop-details,
+  .sidebar .nav-item span,
+  .sidebar .nav-label,
+  .sidebar .caja-info,
+  .sidebar .caja-details,
+  .sidebar .user-info,
+  .sidebar-chevron,
+  .btn-caja span { display: none; }
+  .nav-item { justify-content: center; padding: 8px; }
+  .sidebar-user { justify-content: center; }
+  .sidebar-caja { padding: 8px; }
+  .btn-caja { justify-content: center; padding: 7px; }
+  .pos-layout { grid-template-columns: 1fr; }
+  .procesar-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 12px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .form-row { flex-direction: column; }
+}
